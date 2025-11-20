@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        TODO LIST
+    </title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        form {
+            margin-top: 10px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+        }
+
+        button,
+        .edit-link {
+            padding: 5px 10px;
+            margin-left: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>
+        TODO LIST
+    </h1>
+
+    <!-- Display Tasks -->
+    <ul>
+        <% tasksList.forEach(function(task) { %>
+            <li class="task-item <%= task.completed ? 'completed' : '' %>">
+                <span>
+                    <%= task.name %>
+                </span>
+                <div>
+                    <a href="/edit/<%= task.id %>" class="edit-link">Edit</a>
+                    <form action="/delete" method="POST" style="display: inline;">
+                        <input type="hidden" name="taskId" value="<%= task.id %>">
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </li>
+            <% }); %>
+    </ul>
+
+    <!-- Add Task Form -->
+    <h3>Add New Task</h3>
+    <form action="/add" method="POST">
+        <input type="text" name="newTask" placeholder="Enter a new task" required>
+        <button type="submit">Add Task</button>
+    </form>
+</body>
+
+</html>
